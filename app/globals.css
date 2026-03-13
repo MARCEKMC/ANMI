@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #FF8C42;
+  --secondary: #4CAF82;
+  --bg: #FFF9F4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFF9F4;
+  color: #2D3748;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar global */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF4EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF8C42;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E6721D;
+}
+
+/* Chat scrollbar */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: #FFF4EC;
+  border-radius: 2px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #FFB87E;
+  border-radius: 2px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF8C42 0%, #4CAF82 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient background */
+.animated-gradient {
+  background: linear-gradient(-45deg, #FF8C42, #FFB87E, #4CAF82, #A8DDCA);
+  background-size: 400% 400%;
+  animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Blob shapes */
+.blob {
+  border-radius: 50% 40% 60% 40% / 40% 60% 40% 60%;
+}
+
+/* Tab active styles */
+.tab-active {
+  background: linear-gradient(135deg, #FF8C42, #FF6B1A);
+  color: white;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.4);
+}
+
+/* Map region hover */
+.map-region {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.map-region:hover {
+  filter: brightness(0.85);
+}
+.map-region.active {
+  filter: brightness(0.8) drop-shadow(0 0 8px rgba(255, 140, 66, 0.6));
+}
+
+/* Bot typing dots */
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FF8C42;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Message bubbles */
+.msg-user {
+  background: linear-gradient(135deg, #FF8C42, #FF6B1A);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+.msg-bot {
+  background: white;
+  color: #2D3748;
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid #FFE8D4;
+}
+
+/* Section fade-in utility */
+.section-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Peru map SVG */
+.peru-svg {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.1));
+}
+
+/* Nutrition tool input */
+.tool-input {
+  @apply w-full px-4 py-3 rounded-xl border-2 border-primary-100 bg-white
+    focus:outline-none focus:border-primary transition-colors duration-200
+    text-gray-700 placeholder-gray-400;
+}
+
+/* Range slider */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: linear-gradient(to right, #FF8C42, #FFB87E);
+  border-radius: 3px;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FF8C42;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.5);
+  border: 3px solid white;
+}
+input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FF8C42;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.5);
+  border: 3px solid white;
+}
